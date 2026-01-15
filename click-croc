@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клікни по крокодилу</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #c8f7c5;
+    text-align: center;
+}
+#game {
+    width: 100%;
+    max-width: 400px;
+    height: 60vh;
+    margin: auto;
+    background: #7ed957;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+#croc {
+    position: absolute;
+    font-size: 70px;
+}
+</style>
+</head>
+<body>
+
+<h2>🐊 Клікни по крокодилу</h2>
+<p>Очки: <span id="score">0</span></p>
+
+<div id="game">
+    <div id="croc">🐊</div>
+</div>
+
+<audio id="sound" src="https://actions.google.com/sounds/v1/cartoon/pop.ogg"></audio>
+
+<script>
+let score = 0;
+const croc = document.getElementById("croc");
+const game = document.getElementById("game");
+const scoreEl = document.getElementById("score");
+const sound = document.getElementById("sound");
+
+function move() {
+    croc.style.left = Math.random() * (game.clientWidth - 70) + "px";
+    croc.style.top = Math.random() * (game.clientHeight - 70) + "px";
+}
+
+croc.onclick = () => {
+    score++;
+    scoreEl.textContent = score;
+    sound.currentTime = 0;
+    sound.play();
+    move();
+};
+
+move();
+</script>
+
+</body>
+</html>
